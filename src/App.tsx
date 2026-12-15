@@ -17,6 +17,7 @@ export default function App() {
   const [viewportMode, setViewportMode] = useState<'fluid' | 'desktop' | 'mobile'>('fluid')
   const [lang, setLang] = useState<'FR' | 'EN'>('FR')
   const [privacyOpen, setPrivacyOpen] = useState(false)
+  const [showMobileBar, setShowMobileBar] = useState(true)
 
   const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
 
@@ -212,11 +213,27 @@ export default function App() {
             onRequestPartner={() => goNotify('Partenaire / Sponsor')}
           />
 
-          {route !== 'next-event' && (
-            <div className="mobile-sticky-cta">
-              <Button variant="dark" full icon="arrow" onClick={scrollToCommunitySignup}>
-                Rejoindre la communauté · S’inscrire
-              </Button>
+          {showMobileBar && route !== 'next-event' && (
+            <div className="mobile-sticky-cta" role="region" aria-label="Rejoindre la communauté">
+              <button
+                type="button"
+                className="mobile-sticky-cta__action"
+                onClick={scrollToCommunitySignup}
+              >
+                <span className="mobile-sticky-cta__text">
+                  <strong>Rejoignez la communauté</strong>
+                  <span>Ne ratez aucun de nos événements</span>
+                </span>
+                <Icon name="arrow" />
+              </button>
+              <button
+                type="button"
+                className="mobile-sticky-cta__close"
+                onClick={() => setShowMobileBar(false)}
+                aria-label="Fermer la barre communauté"
+              >
+                <Icon name="close" />
+              </button>
             </div>
           )}
 

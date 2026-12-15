@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import {
   Episode,
   episodes,
@@ -25,7 +25,6 @@ export function HomePage({
   onOpenPrivacy: () => void
 }) {
   const carouselRef = useRef<HTMLDivElement>(null)
-  const [showMobileWidget, setShowMobileWidget] = useState(true)
   const latest = episodes[0]
 
   const scrollCarousel = (dir: -1 | 1) => {
@@ -36,44 +35,6 @@ export function HomePage({
 
   return (
     <main id="accueil">
-      {/* WIDGET MOBILE D'ENTRÉE : REJOIGNEZ LA COMMUNAUTÉ */}
-      {showMobileWidget && (
-        <aside className="mobile-community-widget" aria-label="Rejoindre la communauté">
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-            <span className="badge badge--dark">Communauté</span>
-            <button
-              type="button"
-              onClick={() => setShowMobileWidget(false)}
-              aria-label="Fermer l’invitation"
-              style={{
-                width: 32,
-                height: 32,
-                borderRadius: '50%',
-                border: '1px solid var(--gray-200)',
-                background: 'transparent',
-                color: 'var(--ink)',
-                display: 'grid',
-                placeItems: 'center',
-                cursor: 'pointer',
-              }}
-            >
-              <Icon name="close" />
-            </button>
-          </div>
-          <div>
-            <strong style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: 24, lineHeight: 1.08, marginBottom: 4 }}>
-              Rejoignez la communauté
-            </strong>
-            <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: 'var(--gray-700)' }}>
-              Ne ratez aucun de nos prochains événements à Dakar, Paris et en ligne.
-            </p>
-          </div>
-          <Button variant="dark" full icon="arrow" onClick={onJoinCommunity}>
-            Inscrivez-vous ici
-          </Button>
-        </aside>
-      )}
-
       {/* 1. HERO ÉPURÉ : PROMESSE + DERNIÈRE VIDÉO EN COVER À DROITE */}
       <section className="hero" style={{ paddingBottom: 64 }}>
         <div className="hero__bg-banner" aria-hidden="true">
