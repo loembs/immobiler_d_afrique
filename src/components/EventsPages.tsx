@@ -209,7 +209,7 @@ export function PastEventDetailPage({
             >
               <YouTubeCoverEmbed
                 youtubeId={rep.youtubeId}
-                coverImage={`https://i.ytimg.com/vi/${rep.youtubeId}/hqdefault.jpg`}
+                coverImage={`https://i.ytimg.com/vi/${rep.youtubeId}/maxresdefault.jpg`}
                 title={rep.title}
                 onStartPlay={() => setActiveReplay(rep.title)}
               />

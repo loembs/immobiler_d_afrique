@@ -65,6 +65,11 @@ export function YouTubeCoverEmbed({
     coverImage || `https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`,
   )
 
+  const fallbackNext = () => {
+    const hq = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`
+    if (imgSrc !== hq) setImgSrc(hq)
+  }
+
   return (
     <div className="yt-cover-frame">
       {isPlaying ? (
@@ -89,10 +94,10 @@ export function YouTubeCoverEmbed({
             src={imgSrc}
             alt={title}
             loading="lazy"
-            onError={() => {
-              const fallback = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`
-              if (imgSrc !== fallback) setImgSrc(fallback)
+            onLoad={(e) => {
+              if (e.currentTarget.naturalWidth <= 120) fallbackNext()
             }}
+            onError={fallbackNext}
           />
           <span className="yt-play-pill" aria-hidden="true">
             <Icon name="play" />
@@ -186,7 +191,6 @@ export function Header({
     { key: 'podcast', label: 'Podcast' },
     { key: 'events', label: 'Événements passés' },
     { key: 'next-event', label: 'Prochain événement' },
-    { key: 'system', label: 'Maquette & Synthèse' },
   ]
 
   const isNavActive = (key: RouteKey) =>
@@ -228,7 +232,7 @@ export function Header({
             <Icon name="chevron" />
           </button>
           <Button variant="primary" onClick={onNotify}>
-            Être informé·e
+            Rejoindre la communauté
           </Button>
           <button
             className="menu-trigger"
@@ -300,7 +304,7 @@ export function Header({
                 onNotify()
               }}
             >
-              Être informé·e du prochain événement
+              Rejoindre la communauté
             </Button>
           </div>
         </div>
@@ -452,7 +456,6 @@ export function Footer({
               <li><button onClick={() => onNavigate('podcast')}>Tous les épisodes</button></li>
               <li><button onClick={() => onNavigate('events')}>Événements passés</button></li>
               <li><button onClick={() => onNavigate('next-event')}>Prochaine édition</button></li>
-              <li><button onClick={() => onNavigate('system')}>Maquette &amp; Synthèse</button></li>
             </ul>
           </div>
 

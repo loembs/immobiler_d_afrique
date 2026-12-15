@@ -2,33 +2,30 @@ import { useRef, useState } from 'react'
 import {
   Episode,
   episodes,
-  featuredGuests,
   HERO_BANNER_URL,
   hostProfile,
   PastEvent,
   pastEvents,
 } from '../data/platformData'
 import { Icon } from './Icons'
-import { Button, EpisodeCard, EventCard, Eyebrow, RouteKey, Waveform, YouTubeCoverEmbed } from './Shared'
-import { SignupForm, UserProfileType } from './SignupForm'
+import { Button, EpisodeCard, Eyebrow, RouteKey, YouTubeCoverEmbed } from './Shared'
+import { SignupForm } from './SignupForm'
 
 export function HomePage({
-  eventBannerState,
   onOpenEpisode,
   onOpenEvent,
   onNavigate,
-  onNotify,
+  onJoinCommunity,
   onOpenPrivacy,
 }: {
-  eventBannerState: 'A' | 'B'
   onOpenEpisode: (ep: Episode) => void
   onOpenEvent: (ev: PastEvent) => void
   onNavigate: (r: RouteKey) => void
-  onNotify: (profile?: UserProfileType) => void
+  onJoinCommunity: () => void
   onOpenPrivacy: () => void
 }) {
-  const [playing, setPlaying] = useState(false)
   const carouselRef = useRef<HTMLDivElement>(null)
+  const [showMobileWidget, setShowMobileWidget] = useState(true)
   const latest = episodes[0]
 
   const scrollCarousel = (dir: -1 | 1) => {
@@ -39,16 +36,51 @@ export function HomePage({
 
   return (
     <main id="accueil">
-      {/* 1. HERO AVEC BANNIÈRE EN ARRIÈRE-PLAN + VIDÉO EN COVER À DROITE */}
-      <section className="hero">
+      {/* WIDGET MOBILE D'ENTRÉE : REJOIGNEZ LA COMMUNAUTÉ */}
+      {showMobileWidget && (
+        <aside className="mobile-community-widget" aria-label="Rejoindre la communauté">
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+            <span className="badge badge--dark">Communauté</span>
+            <button
+              type="button"
+              onClick={() => setShowMobileWidget(false)}
+              aria-label="Fermer l’invitation"
+              style={{
+                width: 32,
+                height: 32,
+                borderRadius: '50%',
+                border: '1px solid var(--gray-200)',
+                background: 'transparent',
+                color: 'var(--ink)',
+                display: 'grid',
+                placeItems: 'center',
+                cursor: 'pointer',
+              }}
+            >
+              <Icon name="close" />
+            </button>
+          </div>
+          <div>
+            <strong style={{ display: 'block', fontFamily: 'var(--serif)', fontSize: 24, lineHeight: 1.08, marginBottom: 4 }}>
+              Rejoignez la communauté
+            </strong>
+            <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: 'var(--gray-700)' }}>
+              Ne ratez aucun de nos prochains événements à Dakar, Paris et en ligne.
+            </p>
+          </div>
+          <Button variant="dark" full icon="arrow" onClick={onJoinCommunity}>
+            Inscrivez-vous ici
+          </Button>
+        </aside>
+      )}
+
+      {/* 1. HERO ÉPURÉ : PROMESSE + DERNIÈRE VIDÉO EN COVER À DROITE */}
+      <section className="hero" style={{ paddingBottom: 64 }}>
         <div className="hero__bg-banner" aria-hidden="true">
           <img src={HERO_BANNER_URL} alt="" />
         </div>
-        <div className="hero__wave-bg">
-          <Waveform light barsCount={36} />
-        </div>
 
-        <div className="hero__grid">
+        <div className="hero__grid" style={{ paddingBottom: 0 }}>
           <div>
             <Eyebrow light>Podcast &amp; Plateforme Média</Eyebrow>
             <h1 className="display-serif">
@@ -63,12 +95,8 @@ export function HomePage({
               <Button variant="primary" icon="headphones" onClick={() => onOpenEpisode(latest)}>
                 Écouter le dernier épisode
               </Button>
-              <Button
-                variant="secondary-light"
-                icon="arrow"
-                onClick={() => onNavigate('next-event')}
-              >
-                Prochain événement
+              <Button variant="secondary-light" icon="arrow" onClick={onJoinCommunity}>
+                Rejoindre la communauté
               </Button>
             </div>
           </div>
@@ -79,7 +107,6 @@ export function HomePage({
               youtubeId={latest.youtubeId}
               coverImage={latest.image}
               title={`${latest.number} | ${latest.guest} : ${latest.title}`}
-              onStartPlay={() => setPlaying(true)}
             />
             <div className="hero-video-panel__meta">
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
@@ -92,81 +119,39 @@ export function HomePage({
               <strong style={{ fontFamily: 'var(--serif)', fontSize: 22, lineHeight: 1.15 }}>
                 {latest.guest} : {latest.title}
               </strong>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
-                <span style={{ fontSize: 12, color: 'var(--gray-300)' }}>
-                  Cliquez sur la cover pour lancer la vidéo YouTube
-                </span>
-                <Button variant="secondary-light" icon="arrow" onClick={() => onOpenEpisode(latest)}>
-                  Fiche &amp; chapitres
-                </Button>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
+                <button
+                  type="button"
+                  onClick={() => onOpenEpisode(latest)}
+                  style={{
+                    background: 'transparent',
+                    border: 0,
+                    color: 'var(--white)',
+                    fontSize: 12,
+                    fontWeight: 600,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 6,
+                    cursor: 'pointer',
+                    padding: '6px 0',
+                  }}
+                >
+                  <span>Voir la fiche &amp; chapitres</span>
+                  <Icon name="arrow" />
+                </button>
               </div>
             </div>
           </div>
         </div>
-
-        <div className="mini-player">
-          <button
-            className="player-circle"
-            onClick={() => setPlaying((p) => !p)}
-            aria-label={playing ? 'Mettre en pause le dernier épisode' : 'Lire le dernier épisode'}
-          >
-            <Icon name={playing ? 'pause' : 'play'} />
-          </button>
-
-          <button className="mini-player__info" onClick={() => onOpenEpisode(latest)}>
-            <span>À la une · {latest.number}</span>
-            <strong>{latest.title}</strong>
-            <small>
-              Avec {latest.guest} · {latest.duration}
-            </small>
-          </button>
-
-          <div className="mini-player__wave">
-            <Waveform light playing={playing} barsCount={32} />
-          </div>
-
-          <span className="mini-player__time">
-            {playing ? '08:14' : '00:00'} / 46:00
-          </span>
-        </div>
       </section>
 
-      {/* 2. BANDEAU PROCHAIN ÉVÉNEMENT : CONCIS (DATE, VILLE, CTA) */}
-      <section className="event-banner" aria-label="Prochain événement">
-        <div className="event-banner__stamp">
-          <span>{eventBannerState === 'A' ? 'Dakar' : 'Pullman Dakar'}</span>
-          <strong>{eventBannerState === 'A' ? 'Bientôt annoncé' : '17 avr. 2027'}</strong>
-        </div>
-
-        <div className="event-banner__copy">
-          <span className="event-banner__kicker">Prochain événement</span>
-          <h2>
-            {eventBannerState === 'A'
-              ? 'Masterclass Immobilier d’Afrique : Prochaine édition'
-              : 'Masterclass Immobilier d’Afrique (3e Édition)'}
-          </h2>
-        </div>
-
-        <div className="event-banner__actions">
-          <Button
-            variant="dark"
-            icon="arrow"
-            onClick={() =>
-              eventBannerState === 'A' ? onNotify() : onNavigate('next-event')
-            }
-          >
-            {eventBannerState === 'A' ? 'Être informé·e' : 'Programme & billets'}
-          </Button>
-        </div>
-      </section>
-
-      {/* 3. DERNIERS ÉPISODES DU PODCAST EN CARROUSEL */}
-      <section className="section section--paper">
+      {/* 2. UN SEUL ENDROIT CLAIR POUR TOUS LES ÉPISODES */}
+      <section className="section section--paper" id="tous-les-episodes">
         <div className="section-header">
           <div>
-            <Eyebrow>Pilier 01 · Écouter &amp; Voir</Eyebrow>
+            <Eyebrow>Podcast</Eyebrow>
             <h2 className="display-serif">
-              Les derniers <em>épisodes</em>
+              Tous les <em>épisodes</em>
             </h2>
           </div>
 
@@ -188,7 +173,7 @@ export function HomePage({
               <Icon name="arrow" />
             </button>
             <Button variant="secondary" icon="arrow" onClick={() => onNavigate('podcast')}>
-              Tout voir ({episodes.length})
+              Rechercher &amp; filtrer ({episodes.length})
             </Button>
           </div>
         </div>
@@ -202,12 +187,53 @@ export function HomePage({
         </div>
       </section>
 
-      {/* MOTIF ONDE SONORE */}
-      <div className="wave-divider">
-        <Waveform barsCount={44} />
-      </div>
+      {/* 4. UN SEUL ENDROIT SIMPLIFIÉ POUR LES ÉVÉNEMENTS PASSÉS */}
+      <section className="section section--white" style={{ borderTop: '1px solid var(--gray-200)' }}>
+        <div className="section-header">
+          <div>
+            <Eyebrow>Archives</Eyebrow>
+            <h2 className="display-serif">
+              Les événements <em>passés</em>
+            </h2>
+          </div>
+          <Button variant="secondary" icon="arrow" onClick={() => onNavigate('events')}>
+            Voir les détails &amp; replays
+          </Button>
+        </div>
 
-      {/* 4. DERRIÈRE LA VOIX : MARK SAINT-JULIEN */}
+        <div className="events-compact-grid">
+          {pastEvents.map((ev) => (
+            <article className="event-compact-card" key={ev.id}>
+              <div className="event-compact-card__media">
+                <img className="photo-bw" src={ev.heroImage} alt={`${ev.edition} à ${ev.city}`} loading="lazy" />
+                {ev.isExample && <span className="example-tag">Exemple</span>}
+                <span className="event-compact-card__badge">
+                  {ev.year} · {ev.city}
+                </span>
+              </div>
+              <div className="event-compact-card__body">
+                <span style={{ fontFamily: 'var(--mono)', fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--gray-600)' }}>
+                  {ev.edition}
+                </span>
+                <h3>{ev.headline}</h3>
+                <p>{ev.dateLabel}</p>
+                <div style={{ marginTop: 'auto', paddingTop: 8 }}>
+                  <button
+                    type="button"
+                    className="voir-plus-link"
+                    onClick={() => onOpenEvent(ev)}
+                  >
+                    <span>Voir l’édition</span>
+                    <Icon name="arrow" />
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* 5. DERRIÈRE LA VOIX : MARK SAINT-JULIEN */}
       <section className="section host-section" id="derriere-la-voix">
         <div className="host-grid">
           <div className="host-visual">
@@ -247,129 +273,19 @@ export function HomePage({
                 target="_blank"
                 rel="noreferrer"
               >
-                Découvrir la chaîne YouTube <Icon name="external" />
+                Chaîne YouTube <Icon name="external" />
               </a>
-              <Button variant="secondary" icon="arrow" onClick={() => onNavigate('podcast')}>
-                Explorer les interviews
-              </Button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 5. APERÇU DES ÉVÉNEMENTS PASSÉS */}
-      <section className="section section--white">
-        <div className="archive-split">
-          <div className="archive-split__sticky">
-            <Eyebrow>Pilier 02 · Se souvenir</Eyebrow>
-            <h2 className="display-serif">
-              Des éditions qui restent <em>accessibles.</em>
-            </h2>
-            <p>
-              Contrairement à un site événementiel éphémère, chaque Masterclass conserve son programme réel, ses replays, ses photos et ses chiffres clés pour les participant·es, les absents et les futurs sponsors.
-            </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-              <Button variant="dark" icon="arrow" onClick={() => onNavigate('events')}>
-                Explorer les éditions passées
-              </Button>
-              <Button
-                variant="secondary"
-                icon="fileText"
-                onClick={() => onNotify('Partenaire / Sponsor')}
-              >
-                Dossier sponsor
-              </Button>
-            </div>
-          </div>
-
-          <div className="event-cards-stack">
-            {pastEvents.map((ev) => (
-              <EventCard key={ev.id} event={ev} onOpen={onOpenEvent} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. INVITÉS & PANÉLISTES MARQUANTS */}
-      <section className="section section--dark">
-        <div className="section-header section-header--dark">
-          <div>
-            <Eyebrow light>Voix du continent</Eyebrow>
-            <h2 className="display-serif" style={{ color: 'var(--white)' }}>
-              Invités &amp; <em>panélistes</em> marquants
-            </h2>
-          </div>
-          <p className="section-header__copy" style={{ color: 'var(--gray-300)' }}>
-            Investisseures diaspora, fondatrices d’hôtels et d’agences, et entrepreneurs bâtisseurs qui partagent des chiffres réels.
-          </p>
-        </div>
-
-        <div
-          className="guests-grid"
-          style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))' }}
-        >
-          {featuredGuests.map((guest) => {
-            const linkedEpisode = episodes.find((e) => e.id === guest.episodeId)
-            return (
-              <article className="guest-card" key={guest.name}>
-                <div className="guest-card__img" style={{ aspectRatio: '16 / 9' }}>
-                  <img className="photo-color" src={guest.image} alt={guest.name} loading="lazy" />
-                </div>
-                <div className="guest-card__body">
-                  <h3>{guest.name}</h3>
-                  <p>
-                    {guest.role} · {guest.organization} ({guest.city})
-                  </p>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, paddingTop: 10, borderTop: '1px solid var(--graphite)' }}>
-                    <span className="guest-card__topic" style={{ borderTop: 0, paddingTop: 0 }}>
-                      {guest.topic}
-                    </span>
-                    {linkedEpisode && (
-                      <button
-                        type="button"
-                        onClick={() => onOpenEpisode(linkedEpisode)}
-                        style={{
-                          background: 'transparent',
-                          border: 0,
-                          color: 'var(--white)',
-                          fontSize: 12,
-                          cursor: 'pointer',
-                          textDecoration: 'underline',
-                          minHeight: 36,
-                        }}
-                      >
-                        Voir
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </article>
-            )
-          })}
-        </div>
-
-        <div className="editorial-quote">
-          <div>
-            <Eyebrow light>L’esprit Immobilier d’Afrique</Eyebrow>
-            <blockquote className="display-serif">
-              « D’employée au Ritz ou banquière à Paris à la tête d’hôtels et de 50 appartements : l’immobilier africain récompense celles et ceux qui apprennent les règles du terrain. »
-            </blockquote>
-            <p style={{ margin: 0, fontSize: 13, color: 'var(--gray-300)' }}>
-              <strong>Mark Saint-Julien</strong>, fondateur &amp; animateur d’Immobilier d’Afrique
-            </p>
-          </div>
-          <Button variant="primary" icon="play" onClick={() => onOpenEpisode(latest)}>
-            Voir l’ÉP. 22
-          </Button>
-        </div>
-      </section>
-
-      {/* 7. BLOC D'INSCRIPTION CONCIS */}
+      {/* 6. INSCRIPTION COMMUNAUTÉ (NE MANQUEZ PAS LES PROCHAINS ÉVÉNEMENTS) */}
       <section className="section section--paper">
         <SignupForm
-          eyebrow="Rester informé"
-          title="Prochaine édition."
-          subtitle="Recevez la date d’annonce, les replays et les nouveaux épisodes."
+          eyebrow="Communauté Immobilier d’Afrique"
+          title="Ne manquez pas les prochains événements."
+          subtitle="Vous voulez faire partie de la communauté ? Inscrivez-vous ici pour recevoir en avant-première les dates à Dakar, Paris et nos prochains épisodes."
           showStateToolbar={false}
           onOpenPrivacy={onOpenPrivacy}
         />

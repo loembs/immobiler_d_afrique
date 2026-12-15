@@ -35,6 +35,14 @@ export default function App() {
     navigate('event-detail')
   }
 
+  const scrollToCommunitySignup = () => {
+    setDefaultFormProfile('')
+    setRoute('home')
+    window.setTimeout(() => {
+      document.querySelector('#inscription')?.scrollIntoView({ behavior: 'smooth' })
+    }, 80)
+  }
+
   const goNotify = (profile?: UserProfileType) => {
     if (!profile) {
       const opened = window.open(OFFICIAL_SITE_URL, '_blank', 'noopener,noreferrer')
@@ -135,16 +143,15 @@ export default function App() {
             lang={lang}
             onToggleLang={() => setLang((l) => (l === 'FR' ? 'EN' : 'FR'))}
             onNavigate={navigate}
-            onNotify={() => goNotify()}
+            onNotify={scrollToCommunitySignup}
           />
 
           {route === 'home' && (
             <HomePage
-              eventBannerState={eventBannerState}
               onOpenEpisode={openEpisode}
               onOpenEvent={openEvent}
               onNavigate={navigate}
-              onNotify={goNotify}
+              onJoinCommunity={scrollToCommunitySignup}
               onOpenPrivacy={() => setPrivacyOpen(true)}
             />
           )}
@@ -207,8 +214,8 @@ export default function App() {
 
           {route !== 'next-event' && (
             <div className="mobile-sticky-cta">
-              <Button variant="dark" full icon="arrow" onClick={() => goNotify()}>
-                Être informé·e du prochain événement
+              <Button variant="dark" full icon="arrow" onClick={scrollToCommunitySignup}>
+                Rejoindre la communauté · S’inscrire
               </Button>
             </div>
           )}
