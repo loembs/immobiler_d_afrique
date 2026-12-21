@@ -13,6 +13,7 @@ export default function App() {
   const [selectedEpisode, setSelectedEpisode] = useState<Episode>(episodes[0])
   const [selectedEvent, setSelectedEvent] = useState<PastEvent>(pastEvents[0])
   const [eventBannerState, setEventBannerState] = useState<'A' | 'B'>('A')
+  const [designState, setDesignState] = useState<'A' | 'B'>('B')
   const [defaultFormProfile, setDefaultFormProfile] = useState<UserProfileType | ''>('')
   const [viewportMode, setViewportMode] = useState<'fluid' | 'desktop' | 'mobile'>('fluid')
   const [lang, setLang] = useState<'FR' | 'EN'>('FR')
@@ -83,16 +84,16 @@ export default function App() {
           >
             <Icon name="smartphone" /> 375 px
           </button>
-          <span className="studio-bar__label" style={{ marginLeft: 8 }}>Événement :</span>
+          <span className="studio-bar__label" style={{ marginLeft: 8 }}>DA :</span>
           <button
-            className={`studio-pill${eventBannerState === 'A' ? ' studio-pill--active' : ''}`}
-            onClick={() => setEventBannerState('A')}
+            className={`studio-pill${designState === 'A' ? ' studio-pill--active' : ''}`}
+            onClick={() => setDesignState('A')}
           >
             État A
           </button>
           <button
-            className={`studio-pill${eventBannerState === 'B' ? ' studio-pill--active' : ''}`}
-            onClick={() => setEventBannerState('B')}
+            className={`studio-pill${designState === 'B' ? ' studio-pill--active' : ''}`}
+            onClick={() => setDesignState('B')}
           >
             État B
           </button>
@@ -132,12 +133,13 @@ export default function App() {
 
       <div className={`viewport-stage${viewportMode !== 'fluid' ? ' viewport-stage--framed' : ''}`}>
         <div
-          className={`app-frame${viewportMode === 'desktop'
+          className={`app-frame${
+            viewportMode === 'desktop'
               ? ' app-frame--desktop'
               : viewportMode === 'mobile'
                 ? ' app-frame--mobile'
                 : ''
-            }`}
+          }${designState === 'A' ? ' theme-legacy' : ''}`}
         >
           <Header
             route={route}
@@ -149,6 +151,7 @@ export default function App() {
 
           {route === 'home' && (
             <HomePage
+              designState={designState}
               onOpenEpisode={openEpisode}
               onOpenEvent={openEvent}
               onNavigate={navigate}

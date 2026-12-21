@@ -108,16 +108,70 @@ export function YouTubeCoverEmbed({
   )
 }
 
+export function InstagramEmbedCard({
+  shortcode,
+  url,
+  label,
+}: {
+  shortcode: string
+  url: string
+  label: string
+}) {
+  return (
+    <article className="ig-embed-card">
+      <div className="ig-embed-frame">
+        <iframe
+          src={`https://www.instagram.com/p/${shortcode}/embed/`}
+          title={label}
+          loading="lazy"
+          scrolling="no"
+          allowTransparency
+        />
+      </div>
+      <div className="ig-embed-footer">
+        <span>{label}</span>
+        <a href={url} target="_blank" rel="noreferrer">
+          Instagram <Icon name="external" />
+        </a>
+      </div>
+    </article>
+  )
+}
+
+export function BrandWaveMark({ size = 36 }: { size?: number }) {
+  const heights = [22, 42, 66, 90, 66, 42, 22]
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 100 100"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      {heights.map((h, i) => (
+        <rect
+          key={i}
+          x={10 + i * 12.5}
+          y={(100 - h) / 2}
+          width={6}
+          height={h}
+          rx={3}
+        />
+      ))}
+    </svg>
+  )
+}
+
 export function Waveform({
   light = false,
   playing = false,
-  barsCount = 24,
+  barsCount = 21,
 }: {
   light?: boolean
   playing?: boolean
   barsCount?: number
 }) {
-  const pattern = [10, 22, 14, 34, 46, 26, 38, 48, 30, 42, 18, 34, 46, 24, 36, 16, 28, 12, 22, 10]
+  const pattern = [12, 22, 34, 46, 34, 22, 12]
   const bars = Array.from({ length: barsCount }, (_, i) => pattern[i % pattern.length])
 
   return (
@@ -189,7 +243,7 @@ export function Header({
   const navItems: { key: RouteKey; label: string }[] = [
     { key: 'home', label: 'Accueil' },
     { key: 'podcast', label: 'Podcast' },
-    { key: 'events', label: 'Événements passés' },
+    { key: 'events', label: 'Événements' },
     { key: 'next-event', label: 'Prochain événement' },
   ]
 
@@ -386,7 +440,7 @@ export function EventCard({
     <article className="event-card-row">
       <div className="event-card-row__media">
         <img
-          className="photo-bw"
+          className="photo-color"
           src={event.heroImage}
           alt={`${event.edition} à ${event.city}`}
           loading="lazy"
@@ -438,7 +492,10 @@ export function Footer({
       <div className="footer-grid">
         <div>
           <BrandLogo />
-          <p style={{ marginTop: 22, maxWidth: 340, color: 'var(--gray-300)', fontSize: 13, lineHeight: 1.7 }}>
+          <p style={{ marginTop: 18, fontFamily: 'var(--serif)', fontSize: 20, color: 'var(--white)' }}>
+            Donnons la Parole aux Experts de l’Immobilier
+          </p>
+          <p style={{ marginTop: 8, maxWidth: 340, color: 'var(--gray-300)', fontSize: 13, lineHeight: 1.7 }}>
             Le podcast animé par Mark Saint-Julien et la plateforme média dédiés à celles et ceux qui financent, construisent et investissent dans l’immobilier africain.
           </p>
           <div style={{ display: 'flex', gap: 10, marginTop: 20, flexWrap: 'wrap' }}>
@@ -454,7 +511,7 @@ export function Footer({
             <ul>
               <li><button onClick={() => onNavigate('home')}>Accueil</button></li>
               <li><button onClick={() => onNavigate('podcast')}>Tous les épisodes</button></li>
-              <li><button onClick={() => onNavigate('events')}>Événements passés</button></li>
+              <li><button onClick={() => onNavigate('events')}>Événements</button></li>
               <li><button onClick={() => onNavigate('next-event')}>Prochaine édition</button></li>
             </ul>
           </div>

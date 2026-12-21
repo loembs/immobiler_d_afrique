@@ -1,23 +1,28 @@
 import { useRef } from 'react'
 import {
+  conferenceSpeakerEmbeds,
   Episode,
   episodes,
   HERO_BANNER_URL,
   hostProfile,
   PastEvent,
   pastEvents,
+  PULLMAN_PHOTO_1,
+  PULLMAN_PHOTO_2,
 } from '../data/platformData'
 import { Icon } from './Icons'
-import { Button, EpisodeCard, Eyebrow, RouteKey, YouTubeCoverEmbed } from './Shared'
+import { BrandWaveMark, Button, EpisodeCard, Eyebrow, InstagramEmbedCard, RouteKey, YouTubeCoverEmbed } from './Shared'
 import { SignupForm } from './SignupForm'
 
 export function HomePage({
+  designState = 'B',
   onOpenEpisode,
   onOpenEvent,
   onNavigate,
   onJoinCommunity,
   onOpenPrivacy,
 }: {
+  designState?: 'A' | 'B'
   onOpenEpisode: (ep: Episode) => void
   onOpenEvent: (ev: PastEvent) => void
   onNavigate: (r: RouteKey) => void
@@ -25,6 +30,7 @@ export function HomePage({
   onOpenPrivacy: () => void
 }) {
   const carouselRef = useRef<HTMLDivElement>(null)
+  const speakersCarouselRef = useRef<HTMLDivElement>(null)
   const latest = episodes[0]
 
   const scrollCarousel = (dir: -1 | 1) => {
@@ -33,17 +39,30 @@ export function HomePage({
     el.scrollBy({ left: dir * 380, behavior: 'smooth' })
   }
 
+  const scrollSpeakers = (dir: -1 | 1) => {
+    const el = speakersCarouselRef.current
+    if (!el) return
+    el.scrollBy({ left: dir * 340, behavior: 'smooth' })
+  }
+
   return (
     <main id="accueil">
-      {/* 1. HERO ÉPURÉ : PROMESSE + DERNIÈRE VIDÉO EN COVER À DROITE */}
+      {/* 1. HERO ÉPURÉ : PROMESSE + SYMBOLE ONDES 7 BARRES + DERNIÈRE VIDÉO */}
       <section className="hero" style={{ paddingBottom: 64 }}>
         <div className="hero__bg-banner" aria-hidden="true">
           <img src={HERO_BANNER_URL} alt="" />
         </div>
+        <div className="hero__brand-bars" aria-hidden="true">
+          <BrandWaveMark size={440} />
+        </div>
 
         <div className="hero__grid" style={{ paddingBottom: 0 }}>
           <div>
-            <Eyebrow light>Podcast &amp; Plateforme Média</Eyebrow>
+            <Eyebrow light>
+              {designState === 'A'
+                ? 'Podcast & Plateforme Média'
+                : 'Donnons la Parole aux Experts de l’Immobilier'}
+            </Eyebrow>
             <h1 className="display-serif">
               Comprendre.
               <br />
@@ -148,49 +167,103 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 4. UN SEUL ENDROIT SIMPLIFIÉ POUR LES ÉVÉNEMENTS PASSÉS */}
+      {/* 4. MISE EN AVANT UNIQUE : CONFÉRENCE 2026 AU PULLMAN DAKAR */}
       <section className="section section--white" style={{ borderTop: '1px solid var(--gray-200)' }}>
         <div className="section-header">
           <div>
-            <Eyebrow>Archives</Eyebrow>
+            <Eyebrow>Événement 2026 · Pullman Dakar Teranga</Eyebrow>
             <h2 className="display-serif">
-              Les événements <em>passés</em>
+              La conférence <em>2026</em> au Pullman
             </h2>
           </div>
-          <Button variant="secondary" icon="arrow" onClick={() => onNavigate('events')}>
-            Voir les détails &amp; replays
+          <Button variant="secondary" icon="arrow" onClick={() => onOpenEvent(pastEvents[0])}>
+            Voir le récap &amp; replays
           </Button>
         </div>
 
-        <div className="events-compact-grid">
-          {pastEvents.map((ev) => (
-            <article className="event-compact-card" key={ev.id}>
-              <div className="event-compact-card__media">
-                <img className="photo-bw" src={ev.heroImage} alt={`${ev.edition} à ${ev.city}`} loading="lazy" />
-                {ev.isExample && <span className="example-tag">Exemple</span>}
-                <span className="event-compact-card__badge">
-                  {ev.year} · {ev.city}
-                </span>
+        <div className="pullman-showcase">
+          <div className="pullman-showcase__photos">
+            <div className="pullman-photo-card">
+              <img
+                className="photo-color"
+                src={PULLMAN_PHOTO_1}
+                alt="Conférence Immobilier d’Afrique 2026 au Pullman Dakar Teranga"
+                loading="lazy"
+              />
+            </div>
+            <div className="pullman-photo-card">
+              <img
+                className="photo-color"
+                src={PULLMAN_PHOTO_2}
+                alt="Deuxième édition Immobilier d’Afrique au Pullman Dakar Teranga"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div className="pullman-showcase__copy">
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+              <span className="badge badge--dark">2026</span>
+              <span className="badge">Dakar</span>
+              <span className="badge">Pullman Dakar Teranga</span>
+            </div>
+            <h3 className="display-serif" style={{ margin: 0, fontSize: 'clamp(30px, 3vw, 40px)', lineHeight: 1.05 }}>
+              {pastEvents[0].headline}
+            </h3>
+            <p style={{ margin: 0, fontSize: 14, lineHeight: 1.7, color: 'var(--gray-700)' }}>
+              {pastEvents[0].summary}
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 6 }}>
+              <Button variant="dark" icon="arrow" onClick={() => onOpenEvent(pastEvents[0])}>
+                Voir l’édition 2026
+              </Button>
+              <Button variant="secondary" icon="arrow" onClick={onJoinCommunity}>
+                Ne pas manquer la prochaine
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        {/* INTERVENANTS DE LA CONFÉRENCE (EMBEDS INSTAGRAM) */}
+        <div className="speakers-block">
+          <div className="speakers-block__header">
+            <div>
+              <Eyebrow>Intervenant·es de la conférence</Eyebrow>
+              <h3 className="display-serif" style={{ margin: 0, fontSize: 'clamp(28px, 3vw, 38px)' }}>
+                Celles et ceux qui ont pris la <em>parole</em>
+              </h3>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => scrollSpeakers(-1)}
+                aria-label="Intervenants précédents"
+              >
+                <Icon name="arrowLeft" />
+              </button>
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => scrollSpeakers(1)}
+                aria-label="Intervenants suivants"
+              >
+                <Icon name="arrow" />
+              </button>
+            </div>
+          </div>
+
+          <div className="speakers-carousel" ref={speakersCarouselRef}>
+            {conferenceSpeakerEmbeds.map((spk) => (
+              <div className="speakers-carousel__item" key={spk.id}>
+                <InstagramEmbedCard
+                  shortcode={spk.shortcode}
+                  url={spk.url}
+                  label={spk.label}
+                />
               </div>
-              <div className="event-compact-card__body">
-                <span style={{ fontFamily: 'var(--mono)', fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--gray-600)' }}>
-                  {ev.edition}
-                </span>
-                <h3>{ev.headline}</h3>
-                <p>{ev.dateLabel}</p>
-                <div style={{ marginTop: 'auto', paddingTop: 8 }}>
-                  <button
-                    type="button"
-                    className="voir-plus-link"
-                    onClick={() => onOpenEvent(ev)}
-                  >
-                    <span>Voir l’édition</span>
-                    <Icon name="arrow" />
-                  </button>
-                </div>
-              </div>
-            </article>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 

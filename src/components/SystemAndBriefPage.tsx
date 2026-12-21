@@ -14,12 +14,12 @@ export function SystemAndBriefPage({
   onNavigate: (r: RouteKey) => void
 }) {
   const paletteTokens = [
-    { name: 'Ink Black', varName: '--ink', hex: '#0A0A0B', usage: 'Fonds éditoriaux sombres, boutons primaires, bordures fortes (WCAG AAA sur blanc)' },
-    { name: 'Charcoal', varName: '--charcoal', hex: '#141416', usage: 'Lecteur audio, cartes sombres, encarts de synthèse' },
-    { name: 'Slate', varName: '--gray-600', hex: '#525258', usage: 'Textes secondaires, métadonnées (7.7:1 sur papier)' },
-    { name: 'Hairline', varName: '--gray-200', hex: '#D6D6D2', usage: 'Séparateurs fins, bordures de cartes et grille éditoriale' },
-    { name: 'Editorial Paper', varName: '--paper', hex: '#F6F6F3', usage: 'Fond principal de lecture, doux pour les yeux' },
-    { name: 'Pure White', varName: '--white', hex: '#FFFFFF', usage: 'Cartes, champs de saisie, cartouche logo haute lisibilité' },
+    { name: 'Noir Officiel', varName: '--ink', hex: '#231F20', usage: 'RGB (35, 31, 32) · Fonds sombres, boutons primaires, textes principaux' },
+    { name: 'Gris Officiel', varName: '--gray-500', hex: '#808285', usage: 'RGB (128, 130, 133) · Symbole ondes sonores, accents éditoriaux, icônes' },
+    { name: 'Blanc Officiel', varName: '--white', hex: '#FFFFFF', usage: 'RGB (255, 255, 255) · Fonds clairs, boutons sur fond noir, cartes' },
+    { name: 'Gris Clair Neutre', varName: '--gray-100', hex: '#F4F4F5', usage: 'Alternance douce de sections sur fond clair' },
+    { name: 'Gris Bordure', varName: '--gray-200', hex: '#E2E3E4', usage: 'Séparateurs fins, bordures de cartes et grille éditoriale' },
+    { name: 'Charcoal', varName: '--charcoal', hex: '#2C2829', usage: 'Cartes et lecteurs sur fond #231F20' },
   ]
 
   return (
@@ -143,10 +143,10 @@ export function SystemAndBriefPage({
           <div style={{ padding: 24, background: 'var(--white)', border: '1px solid var(--gray-200)', borderRadius: 'var(--radius)' }}>
             <Eyebrow>Typographies &amp; Grille</Eyebrow>
             <p className="display-serif" style={{ fontSize: 34, margin: '0 0 8px', lineHeight: 1 }}>
-              Cormorant Garamond <em>Serif</em>
+              Forum <em>(Display ERIAL)</em>
             </p>
             <p style={{ fontSize: 14, margin: '0 0 8px' }}>
-              Inter : Corps de texte lisible (14 à 16 px, interlignage 1.65)
+              Montserrat : Corps de texte géométrique et slogan officiel (14 à 16 px)
             </p>
             <p style={{ fontFamily: 'var(--mono)', fontSize: 12, margin: '0 0 16px', color: 'var(--gray-600)' }}>
               JetBrains Mono : ÉP. 22 · 46 MIN · 17 AVR. 2027

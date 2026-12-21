@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { HERO_BANNER_URL, nextEventAnnouncedData, PastEvent, pastEvents } from '../data/platformData'
+import { conferenceSpeakerEmbeds, HERO_BANNER_URL, nextEventAnnouncedData, PastEvent, pastEvents } from '../data/platformData'
 import { Icon } from './Icons'
-import { Button, EventCard, Eyebrow, YouTubeCoverEmbed } from './Shared'
+import { Button, EventCard, Eyebrow, InstagramEmbedCard, YouTubeCoverEmbed } from './Shared'
 import { SignupForm, UserProfileType } from './SignupForm'
 
 export function PastEventsListPage({
@@ -21,12 +21,12 @@ export function PastEventsListPage({
           <img src={HERO_BANNER_URL} alt="" />
         </div>
         <div style={{ position: 'relative', zIndex: 2 }}>
-          <Eyebrow light>Pilier 02 · Archives des Masterclasses</Eyebrow>
+          <Eyebrow light>Édition 2026 · Pullman Dakar Teranga</Eyebrow>
           <h1 className="display-serif" style={{ margin: '0 0 16px', fontSize: 'clamp(44px, 5vw, 72px)', lineHeight: 0.94 }}>
-            Événements <em>passés</em>
+            Conférence <em>2026</em> au Pullman
           </h1>
           <p style={{ margin: 0, maxWidth: 620, color: 'var(--gray-300)', fontSize: 15, lineHeight: 1.65 }}>
-            Retrouvez le déroulé complet de nos éditions précédentes à Dakar et Paris : panélistes, chiffres clés, galeries photos, replays vidéo et partenaires.
+            Retrouvez les moments forts, le programme, la galerie photos et les replays vidéo de la conférence 2026 au Pullman Dakar Teranga.
           </p>
         </div>
       </section>
@@ -126,7 +126,7 @@ export function PastEventDetailPage({
           </div>
 
           <div style={{ position: 'relative', borderRadius: 'var(--radius)', overflow: 'hidden', border: '1px solid var(--graphite)', aspectRatio: '4 / 3' }}>
-            <img className="photo-bw" src={event.heroImage} alt={event.headline} />
+            <img className="photo-color" src={event.heroImage} alt={event.headline} />
             {event.isExample && <span className="example-tag">Exemple</span>}
           </div>
         </div>
@@ -165,27 +165,20 @@ export function PastEventDetailPage({
         </div>
       </section>
 
-      {/* PANÉLISTES & REPLAYS */}
+      {/* INTERVENANTS & REPLAYS */}
       <section className="section section--paper">
-        <Eyebrow>Intervenant·es</Eyebrow>
+        <Eyebrow>Intervenant·es de la conférence</Eyebrow>
         <h2 className="display-serif" style={{ margin: '0 0 28px', fontSize: 'clamp(32px, 3.6vw, 48px)' }}>
-          Les panélistes de l’édition
+          Les intervenant·es mis à l’honneur
         </h2>
-        <div className="guests-grid" style={{ marginBottom: 48 }}>
-          {event.panelists.map((p) => (
-            <article key={p.name} className="episode-card">
-              <div className="episode-card__media" style={{ cursor: 'default', aspectRatio: '4 / 3.6' }}>
-                <img className="photo-bw" src={p.image} alt={p.name} loading="lazy" />
-                {p.isExample && <span className="example-tag">Exemple</span>}
-              </div>
-              <div className="episode-card__body">
-                <h3 style={{ marginBottom: 4 }}>{p.name}</h3>
-                <p style={{ margin: '0 0 10px', fontSize: 13, color: 'var(--gray-700)' }}>
-                  {p.role} · {p.organization} ({p.city})
-                </p>
-                {p.topic && <span className="badge">{p.topic}</span>}
-              </div>
-            </article>
+        <div className="ig-speakers-grid" style={{ marginBottom: 48 }}>
+          {conferenceSpeakerEmbeds.map((spk) => (
+            <InstagramEmbedCard
+              key={spk.id}
+              shortcode={spk.shortcode}
+              url={spk.url}
+              label={spk.label}
+            />
           ))}
         </div>
 
@@ -274,7 +267,7 @@ export function PastEventDetailPage({
               }}
             >
               <div style={{ position: 'relative', aspectRatio: '4 / 3' }}>
-                <img className="photo-bw" src={g.src} alt={g.caption} loading="lazy" />
+                <img className="photo-color" src={g.src} alt={g.caption} loading="lazy" />
               </div>
               <p style={{ margin: 0, padding: 12, fontSize: 12, color: 'var(--gray-700)' }}>
                 {g.caption}
@@ -302,7 +295,7 @@ export function PastEventDetailPage({
               <img
                 src={event.gallery[lightboxIdx].src}
                 alt={event.gallery[lightboxIdx].caption}
-                style={{ width: '100%', maxHeight: '75vh', objectFit: 'contain', filter: 'grayscale(100%)' }}
+                style={{ width: '100%', maxHeight: '75vh', objectFit: 'contain' }}
               />
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 14, color: 'var(--white)' }}>
                 <span style={{ fontSize: 13 }}>{event.gallery[lightboxIdx].caption}</span>

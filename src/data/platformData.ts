@@ -343,55 +343,117 @@ export const episodes: Episode[] = [
   },
 ]
 
+export const PULLMAN_PHOTO_1 =
+  'https://res.cloudinary.com/jucpyysy/image/upload/v1797859974/immobilierdafrique_-_Merci_d_%C3%AAtre_venus_nombreux_%C3%A0_cette_deuxi%C3%A8me_%C3%A9ditions_pullmandakartera.jpg'
+
+export const PULLMAN_PHOTO_2 =
+  'https://res.cloudinary.com/jucpyysy/image/upload/v1797859974/immobilierdafrique_-_Merci_d_%C3%AAtre_venus_nombreux_%C3%A0_cette_deuxi%C3%A8me_%C3%A9ditions_pullmandakartera_2.jpg'
+
+export interface SpeakerInstagramPost {
+  id: string
+  shortcode: string
+  url: string
+  label: string
+}
+
+export const conferenceSpeakerEmbeds: SpeakerInstagramPost[] = [
+  {
+    id: 'spk-1',
+    shortcode: 'Deo6KuziFlW',
+    url: 'https://www.instagram.com/p/Deo6KuziFlW/?jplx=Y3FqajZvbTFxOGZt',
+    label: 'Intervenant 01 · Conférence Pullman Dakar',
+  },
+  {
+    id: 'spk-2',
+    shortcode: 'Dees4l_CNPF',
+    url: 'https://www.instagram.com/p/Dees4l_CNPF/?hvrq=bTBtZDh0aXY1bHRk',
+    label: 'Intervenant 02 · Conférence Pullman Dakar',
+  },
+  {
+    id: 'spk-3',
+    shortcode: 'DeT_-xAiNf4',
+    url: 'https://www.instagram.com/p/DeT_-xAiNf4/?gwpx=MW5xNHh3ajlhNnRydQ==',
+    label: 'Intervenant 03 · Conférence Pullman Dakar',
+  },
+  {
+    id: 'spk-4',
+    shortcode: 'DeRrmGaiECw',
+    url: 'https://www.instagram.com/p/DeRrmGaiECw/?cnvx=MXduNjBteTFrMW85ZQ==',
+    label: 'Intervenant 04 · Conférence Pullman Dakar',
+  },
+  {
+    id: 'spk-5',
+    shortcode: 'DePQpneCIPA',
+    url: 'https://www.instagram.com/p/DePQpneCIPA/?knvt=MXU3Ynk4cmhmN3A1bg==',
+    label: 'Intervenant 05 · Conférence Pullman Dakar',
+  },
+  {
+    id: 'spk-6',
+    shortcode: 'DeNdBq5CHZU',
+    url: 'https://www.instagram.com/p/DeNdBq5CHZU/?knvt=cWg2ZmZwa2FvdHZt',
+    label: 'Intervenant 06 · Conférence Pullman Dakar',
+  },
+  {
+    id: 'spk-7',
+    shortcode: 'DeKzWO8iBlq',
+    url: 'https://www.instagram.com/p/DeKzWO8iBlq/?lqvp=ZG9tNHo3aTh5c3ph',
+    label: 'Intervenant 07 · Conférence Pullman Dakar',
+  },
+  {
+    id: 'spk-8',
+    shortcode: 'DeKfDPAiPui',
+    url: 'https://www.instagram.com/p/DeKfDPAiPui/?evlk=c2cyOW05b25ibm41',
+    label: 'Intervenant 08 · Conférence Pullman Dakar',
+  },
+]
+
 export const pastEvents: PastEvent[] = [
   {
     id: 'masterclass-dakar-2',
-    edition: '2e Édition · Masterclass',
-    year: '2025',
-    dateLabel: '18 octobre 2025',
+    edition: '2e Édition · Conférence & Masterclass',
+    year: '2026',
+    dateLabel: 'Édition 2026 · Dakar',
     city: 'Dakar',
-    venue: 'Hôtel Pullman Teranga, Dakar',
-    theme: 'Financer, sécuriser et livrer des actifs rentables en Afrique de l’Ouest',
-    participants: '380 participant·es',
-    headline: 'La Masterclass de référence au Pullman Dakar.',
+    venue: 'Hôtel Pullman Dakar Teranga',
+    theme: 'Financer, sécuriser et bâtir l’immobilier africain avec les acteurs du terrain',
+    participants: 'Pullman Dakar Teranga',
+    headline: 'Conférence Immobilier d’Afrique 2026 au Pullman Dakar.',
     summary:
-      'Pendant une journée complète au Pullman Teranga de Dakar, investisseurs locaux, membres de la diaspora, banquiers, notaires et promoteurs ont confronté leurs méthodes autour de cas réels d’acquisition, de financement et de construction.',
-    heroImage: EXAMPLE_IMAGE_URL,
+      'Merci d’être venus nombreux à cette deuxième édition au Pullman Dakar Teranga : investisseurs, membres de la diaspora, banquiers, notaires et promoteurs réunis autour des enjeux concrets du marché.',
+    heroImage: PULLMAN_PHOTO_1,
     metrics: [
-      { value: '380', label: 'Participant·es sur place' },
-      { value: '12', label: 'Panélistes & experts' },
-      { value: '94 %', label: 'Taux de satisfaction (exemple)' },
-      { value: '6 h', label: 'De masterclasses & Q&R' },
+      { value: '2026', label: '2e Édition' },
+      { value: 'Dakar', label: 'Pullman Teranga' },
     ],
     schedule: [
       {
         time: '08:30 - 09:15',
         format: 'Accueil',
         title: 'Enregistrement des participant·es & café networking',
-        speakers: 'Hall Pullman Teranga',
+        speakers: 'Hall Pullman Dakar Teranga',
       },
       {
         time: '09:15 - 10:45',
         format: 'Panel 1',
-        title: 'Sécuriser le foncier et les contrats VEFA au Sénégal',
-        speakers: 'Maître Aïssatou Fall (Notaire, ex.), Cheikh Tidiane Sarr (Juriste, ex.)',
+        title: 'Sécuriser le foncier, le notariat et la VEFA au Sénégal',
+        speakers: 'Me Fatou MBALLO & experts juridiques',
       },
       {
         time: '11:00 - 12:30',
         format: 'Panel 2',
-        title: 'Structurer son crédit immobilier depuis Dakar ou la diaspora',
-        speakers: 'Moussa Ndao (Banquier, ex.), Salamata KONTE',
+        title: 'Financement immobilier, diaspora et stratégie locative',
+        speakers: 'Salamata KONTE & experts financement',
       },
       {
         time: '14:00 - 15:45',
         format: 'Atelier pratique',
-        title: 'Marché locatif, hôtellerie et maîtrise des coûts de construction',
+        title: 'Marché locatif à Dakar, hôtellerie et gestion d’actifs',
         speakers: 'Kardiatou NDIAYE, Souadou NIANG',
       },
       {
         time: '16:00 - 17:30',
-        format: 'Table ronde',
-        title: 'Retours d’expérience d’investisseurs & vision de Mark Saint-Julien',
+        format: 'Clôture',
+        title: 'Échanges et vision Immobilier d’Afrique',
         speakers: 'Mark Saint-Julien & panélistes invités',
       },
     ],
@@ -425,10 +487,14 @@ export const pastEvents: PastEvent[] = [
       },
     ],
     gallery: [
-      { src: EXAMPLE_IMAGE_URL, caption: 'Plénière d’ouverture dans la salle Teranga (contenu d’exemple)' },
-      { src: EXAMPLE_IMAGE_URL, caption: 'Intervention notariale sur la sécurisation des actes (contenu d’exemple)' },
-      { src: EXAMPLE_IMAGE_URL, caption: 'Session questions-réponses financement & diaspora (contenu d’exemple)' },
-      { src: EXAMPLE_IMAGE_URL, caption: 'Étude de cas : programme résidentiel sur la Corniche (contenu d’exemple)' },
+      {
+        src: PULLMAN_PHOTO_1,
+        caption: 'Deuxième édition de la conférence au Pullman Dakar Teranga',
+      },
+      {
+        src: PULLMAN_PHOTO_2,
+        caption: 'Échanges avec le public et les intervenants au Pullman Dakar Teranga',
+      },
     ],
     replays: [
       {
@@ -464,154 +530,7 @@ export const pastEvents: PastEvent[] = [
       { name: 'Teranga Développement (exemple)', tier: 'Sponsor Or' },
       { name: 'Wave / Orange Money (Billetterie)', tier: 'Solution de paiement' },
     ],
-    isExample: true,
-  },
-  {
-    id: 'rencontre-diaspora-paris',
-    edition: 'Édition Spéciale Diaspora',
-    year: '2024',
-    dateLabel: '14 juin 2024',
-    city: 'Paris',
-    venue: 'Espace Élysée, Paris 8e',
-    theme: 'Diaspora : investir au Sénégal et en Afrique de l’Ouest avec méthode',
-    participants: '240 participant·es',
-    headline: 'Connecter la diaspora européenne aux acteurs fiables du terrain.',
-    summary:
-      'Une soirée de conférences et de rendez-vous qualifiés réunissant des investisseurs basés en France, Belgique et Suisse autour de notaires, architectes et gestionnaires venus de Dakar et d’Abidjan.',
-    heroImage: EXAMPLE_IMAGE_URL,
-    metrics: [
-      { value: '240', label: 'Participant·es à Paris' },
-      { value: '8', label: 'Intervenant·es' },
-      { value: '45', label: 'Rendez-vous qualifiés' },
-      { value: '100 %', label: 'Guichet complet' },
-    ],
-    schedule: [
-      {
-        time: '18:30 - 19:15',
-        format: 'Keynote',
-        title: 'État des lieux des marchés de Dakar et Abidjan',
-        speakers: 'Mark Saint-Julien (Immobilier d’Afrique)',
-      },
-      {
-        time: '19:15 - 20:30',
-        format: 'Panel',
-        title: 'Déléguer l’achat, le crédit et la gestion locative à distance',
-        speakers: 'Panélistes finance & notariat',
-      },
-      {
-        time: '20:30 - 22:00',
-        format: 'Networking',
-        title: 'Rencontres individuelles avec les experts invités',
-        speakers: 'Espace partenaires',
-      },
-    ],
-    panelists: [
-      {
-        name: 'Moussa Ndao',
-        role: 'Directeur financements structurés',
-        organization: 'Banque Atlantique Conseil',
-        city: 'Paris / Dakar',
-        image: EXAMPLE_IMAGE_URL,
-        isExample: true,
-      },
-      {
-        name: 'Maître Aïssatou Fall',
-        role: 'Notaire associée',
-        organization: 'Étude Fall & Associés',
-        city: 'Dakar',
-        image: EXAMPLE_IMAGE_URL,
-        isExample: true,
-      },
-    ],
-    gallery: [
-      { src: EXAMPLE_IMAGE_URL, caption: 'Échanges avec le public parisien (contenu d’exemple)' },
-      { src: EXAMPLE_IMAGE_URL, caption: 'Décryptage des montages bancaires diaspora (contenu d’exemple)' },
-    ],
-    replays: [
-      {
-        title: 'Replay : Investir en Côte d’Ivoire (Fabrice SAWEGNON)',
-        duration: '55 min',
-        speaker: 'Fabrice SAWEGNON',
-        youtubeId: 'Y4kSKt_oxmM',
-      },
-    ],
-    testimonials: [
-      {
-        quote:
-          'Un format sobre, exigeant, sans discours commercial agressif. On y parle chiffres réels et risques concrets.',
-        author: 'Ndeye Fatou Diagne (exemple)',
-        role: 'Cadre finance, Paris',
-      },
-    ],
-    sponsors: [
-      { name: 'Diaspora Invest Advisory (exemple)', tier: 'Partenaire Officiel' },
-      { name: 'Atelier AD Architecture (exemple)', tier: 'Partenaire Technique' },
-    ],
-    isExample: true,
-  },
-  {
-    id: 'masterclass-dakar-1',
-    edition: '1re Édition · Masterclass',
-    year: '2023',
-    dateLabel: '21 octobre 2023',
-    city: 'Dakar',
-    venue: 'Radisson Blu, Corniche Ouest',
-    theme: 'Poser les bases d’un investissement immobilier rentable et conforme',
-    participants: '290 participant·es',
-    headline: 'La première rencontre fondatrice à Dakar.',
-    summary:
-      'L’édition inaugurale qui a posé les bases de la communauté Immobilier d’Afrique : réunir dans une même salle ceux qui conçoivent, financent, encadrent juridiquement et investissent.',
-    heroImage: EXAMPLE_IMAGE_URL,
-    metrics: [
-      { value: '290', label: 'Participant·es' },
-      { value: '9', label: 'Intervenant·es' },
-      { value: '4', label: 'Ateliers thématiques' },
-      { value: '18', label: 'Médias & relais' },
-    ],
-    schedule: [
-      {
-        time: '09:00 - 12:00',
-        format: 'Conférences',
-        title: 'Fondamentaux du marché résidentiel dakarois',
-        speakers: 'Mark Saint-Julien & invités',
-      },
-      {
-        time: '14:00 - 17:00',
-        format: 'Tables rondes',
-        title: 'De l’acquisition du terrain à la mise en location',
-        speakers: 'Panel pluridisciplinaire',
-      },
-    ],
-    panelists: [
-      {
-        name: 'Aminata Diop',
-        role: 'Architecte & fondatrice',
-        organization: 'Atelier AD',
-        city: 'Dakar',
-        image: EXAMPLE_IMAGE_URL,
-        isExample: true,
-      },
-    ],
-    gallery: [
-      { src: EXAMPLE_IMAGE_URL, caption: 'Prise de parole inaugurale à Dakar (contenu d’exemple)' },
-    ],
-    replays: [
-      {
-        title: 'Replay : De femme de ménage au RITZ à 2 hôtels (Souadou NIANG)',
-        duration: '52 min',
-        speaker: 'Souadou NIANG',
-        youtubeId: 'Xx0AA2dOWsg',
-      },
-    ],
-    testimonials: [
-      {
-        quote: 'Une initiative nécessaire pour professionnaliser la parole autour de l’immobilier au Sénégal.',
-        author: 'Ousmane Ndiaye (exemple)',
-        role: 'Promoteur immobilier, Dakar',
-      },
-    ],
-    sponsors: [{ name: 'Corniche Habitat (exemple)', tier: 'Sponsor' }],
-    isExample: true,
+    isExample: false,
   },
 ]
 
