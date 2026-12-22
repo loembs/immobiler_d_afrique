@@ -817,7 +817,7 @@
 
 .yt-cover-btn:hover .photo-color,
 .yt-cover-btn:hover .photo-bw {
-  transform: scale(1.03);
+  transform: scale(1.06);
 }
 
 .yt-play-pill {
@@ -838,7 +838,7 @@
 }
 
 .yt-cover-btn:hover .yt-play-pill {
-  transform: translate(-50%, -50%) scale(1.08);
+  transform: translate(-50%, -50%) scale(1.12);
 }
 
 .host-section {
@@ -875,6 +875,11 @@
   object-fit: cover;
   object-position: center 20%;
   filter: brightness(1.12) contrast(1.03);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.host-visual:hover .host-visual__img {
+  transform: scale(1.05);
 }
 
 .host-visual::after {
@@ -1207,7 +1212,7 @@
 }
 
 .episode-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px) scale(1.015);
   box-shadow: var(--shadow);
   border-color: var(--ink);
 }
@@ -1224,7 +1229,7 @@
 
 .episode-card:hover .photo-color,
 .episode-card:hover .photo-bw {
-  transform: scale(1.03);
+  transform: scale(1.06);
 }
 
 .episode-card__play {
@@ -1384,8 +1389,65 @@
   border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--gray-200);
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 4.4;
   background: var(--ink);
+}
+
+.pullman-photo-card img {
+  object-position: top center;
+}
+
+.pullman-photo-card:hover .photo-color {
+  transform: scale(1.06);
+}
+
+.event-card-row__media img {
+  object-position: top center;
+}
+
+.event-card-row:hover .photo-color {
+  transform: scale(1.06);
+}
+
+/* Animations zoom douces à l'entrée et au défilement */
+@keyframes heroZoomIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero__grid {
+  animation: heroZoomIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal--visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__grid {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 .pullman-showcase__copy {
@@ -1447,6 +1509,13 @@
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-sm);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.ig-embed-card:hover {
+  transform: translateY(-3px) scale(1.015);
+  box-shadow: var(--shadow);
+  border-color: var(--ink);
 }
 
 .ig-embed-frame {

@@ -347,7 +347,7 @@ export const PULLMAN_PHOTO_1 =
   'https://res.cloudinary.com/jucpyysy/image/upload/v1797859974/immobilierdafrique_-_Merci_d_%C3%AAtre_venus_nombreux_%C3%A0_cette_deuxi%C3%A8me_%C3%A9ditions_pullmandakartera.jpg'
 
 export const PULLMAN_PHOTO_2 =
-  'https://res.cloudinary.com/jucpyysy/image/upload/v1797859974/immobilierdafrique_-_Merci_d_%C3%AAtre_venus_nombreux_%C3%A0_cette_deuxi%C3%A8me_%C3%A9ditions_pullmandakartera_2.jpg'
+  'https://res.cloudinary.com/jucpyysy/image/upload/v1797859973/immobilierdafrique_-_Merci_d_%C3%AAtre_venus_nombreux_%C3%A0_cette_deuxi%C3%A8me_%C3%A9ditions_pullmandakartera_1.jpg'
 
 export interface SpeakerInstagramPost {
   id: string

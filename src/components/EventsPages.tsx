@@ -125,8 +125,8 @@ export function PastEventDetailPage({
             </p>
           </div>
 
-          <div style={{ position: 'relative', borderRadius: 'var(--radius)', overflow: 'hidden', border: '1px solid var(--graphite)', aspectRatio: '4 / 3' }}>
-            <img className="photo-color" src={event.heroImage} alt={event.headline} />
+          <div style={{ position: 'relative', borderRadius: 'var(--radius)', overflow: 'hidden', border: '1px solid var(--graphite)', aspectRatio: '4 / 4.2' }}>
+            <img className="photo-color" style={{ objectPosition: 'top center' }} src={event.heroImage} alt={event.headline} />
             {event.isExample && <span className="example-tag">Exemple</span>}
           </div>
         </div>
@@ -266,8 +266,8 @@ export function PastEventDetailPage({
                 textAlign: 'left',
               }}
             >
-              <div style={{ position: 'relative', aspectRatio: '4 / 3' }}>
-                <img className="photo-color" src={g.src} alt={g.caption} loading="lazy" />
+              <div style={{ position: 'relative', aspectRatio: '4 / 4.2' }}>
+                <img className="photo-color" style={{ objectPosition: 'top center' }} src={g.src} alt={g.caption} loading="lazy" />
               </div>
               <p style={{ margin: 0, padding: 12, fontSize: 12, color: 'var(--gray-700)' }}>
                 {g.caption}
