@@ -746,9 +746,10 @@
 .hero-state-a__img {
   width: 100%;
   height: auto;
+  min-height: 440px;
   max-height: 680px;
   object-fit: cover;
-  object-position: center;
+  object-position: center 22%;
   display: block;
   filter: contrast(1.03) brightness(1.04);
   image-rendering: -webkit-optimize-contrast;
@@ -760,11 +761,31 @@
   right: 0;
   bottom: 0;
   z-index: 3;
-  padding: 40px 5.5vw 28px;
-  background: linear-gradient(180deg, transparent 0%, rgba(35, 31, 32, 0.72) 100%);
+  padding: 64px 5.5vw 36px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(35, 31, 32, 0.45) 45%,
+    rgba(35, 31, 32, 0.86) 100%
+  );
   display: flex;
-  align-items: center;
-  justify-content: flex-start;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.hero-state-a__title {
+  margin: 0;
+  max-width: 720px;
+  font-size: clamp(32px, 4.4vw, 62px);
+  line-height: 0.98;
+  color: var(--white);
+  text-shadow: 0 2px 20px rgba(35, 31, 32, 0.45);
+  animation: dropFromTop 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-state-a__title em {
+  color: var(--gray-200);
 }
 
 /* État C : Titre centré + Vidéo unique mise en avant (même charte graphique que B) */
@@ -1519,6 +1540,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero__grid,
+  .hero-state-a__title,
   .hero-c__inner h1,
   .hero-c__video {
     animation: none;
@@ -2319,10 +2341,14 @@
     padding: 0;
   }
   .hero-state-a__img {
-    min-height: 300px;
+    min-height: 380px;
   }
   .hero-state-a__bar {
-    padding: 28px 20px 18px;
+    padding: 36px 20px 20px;
+    gap: 14px;
+  }
+  .hero-state-a__title {
+    font-size: 32px;
   }
   .hero--state-c {
     padding: 40px 20px 48px;
@@ -2472,10 +2498,14 @@
   padding: 0;
 }
 .app-frame--mobile .hero-state-a__img {
-  min-height: 300px;
+  min-height: 380px;
 }
 .app-frame--mobile .hero-state-a__bar {
-  padding: 28px 18px 18px;
+  padding: 36px 18px 20px;
+  gap: 14px;
+}
+.app-frame--mobile .hero-state-a__title {
+  font-size: 30px;
 }
 .app-frame--mobile .hero--state-c {
   padding: 36px 18px 44px;

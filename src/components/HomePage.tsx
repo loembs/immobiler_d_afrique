@@ -81,6 +81,9 @@ export function HomePage({
             alt="Mark Saint-Julien, Immobilier d’Afrique"
           />
           <div className="hero-state-a__bar">
+            <h1 className="display-serif hero-state-a__title">
+              Décryptons ensemble <em>l’immobilier en Afrique</em>
+            </h1>
             <div className="hero__cta-row">
               <Button variant="primary" icon="headphones" onClick={() => onOpenEpisode(latest)}>
                 Écouter le dernier épisode
