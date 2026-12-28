@@ -32,6 +32,7 @@
   --radius-lg: 16px;
   --shadow-sm: 0 4px 20px rgba(35, 31, 32, 0.06);
   --shadow: 0 24px 64px rgba(35, 31, 32, 0.12);
+  --wall-texture: url('https://res.cloudinary.com/dprbhsvxl/image/upload/v1798473616/effetmur_er9sqp.png');
 }
 
 /* État A : Ancienne version (avant alignement charte graphique) */
@@ -794,6 +795,19 @@
   padding-bottom: 72px;
 }
 
+.hero--state-c::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: var(--wall-texture);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.14;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
 @keyframes dropFromTop {
   0% {
     opacity: 0;
@@ -1254,12 +1268,51 @@
 }
 
 .section--dark {
+  position: relative;
+  isolation: isolate;
   background: var(--ink);
   color: var(--white);
 }
 
+.section--dark::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--wall-texture);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.14;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.section--dark > * {
+  position: relative;
+  z-index: 1;
+}
+
 .section--paper {
+  position: relative;
+  isolation: isolate;
   background: var(--gray-100);
+}
+
+.section--paper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--wall-texture);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.section--paper > * {
+  position: relative;
+  z-index: 1;
 }
 
 .section-header {
@@ -2188,10 +2241,30 @@
    FOOTER & MOBILE STICKY
    =========================== */
 .site-footer {
+  position: relative;
+  isolation: isolate;
   background: var(--ink);
   color: var(--white);
   padding: 72px 5.5vw 28px;
   border-top: 1px solid var(--graphite);
+}
+
+.site-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--wall-texture);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.12;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.site-footer > * {
+  position: relative;
+  z-index: 1;
 }
 
 .footer-grid {
