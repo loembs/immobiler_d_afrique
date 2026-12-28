@@ -4,6 +4,9 @@ export const LOGO_URL =
 export const HERO_BANNER_URL =
   'https://res.cloudinary.com/dprbhsvxl/image/upload/v1795652571/channels4_banner_bft8fe.jpg'
 
+export const MARK_HERO_BANNER_URL =
+  'https://res.cloudinary.com/dprbhsvxl/image/upload/v1798468732/markbanniere_u5na7n.jpg'
+
 export const YOUTUBE_CHANNEL_URL =
   'https://www.youtube.com/channel/UCPClbg_6jwtZrVH0rdJuWQQ'
 

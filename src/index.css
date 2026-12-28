@@ -736,6 +736,66 @@
   );
 }
 
+/* État A : Image plein écran Mark éclaircie dans le Hero (même charte graphique que B) */
+.hero--state-a {
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+.hero--state-a .hero__bg-banner img {
+  filter: brightness(1.18) contrast(1.04);
+  opacity: 0.8;
+  object-position: center 22%;
+}
+
+.hero--state-a .hero__bg-banner::after {
+  background: linear-gradient(
+    90deg,
+    rgba(35, 31, 32, 0.86) 0%,
+    rgba(35, 31, 32, 0.48) 52%,
+    rgba(35, 31, 32, 0.14) 100%
+  );
+}
+
+.hero--state-a .hero__grid {
+  width: 100%;
+  grid-template-columns: minmax(0, 620px);
+}
+
+/* État C : Titre centré + Vidéo unique mise en avant (même charte graphique que B) */
+.hero--state-c {
+  padding-top: 56px;
+  padding-bottom: 72px;
+}
+
+.hero-c__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 920px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: heroZoomIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-c__inner h1 {
+  max-width: 780px;
+  margin: 0 auto 28px;
+  font-size: clamp(34px, 5vw, 72px);
+  line-height: 0.98;
+}
+
+.hero-c__video {
+  width: 100%;
+  max-width: 840px;
+  text-align: left;
+}
+
 .hero__brand-bars {
   position: absolute;
   inset: 0;
@@ -2235,6 +2295,13 @@
   .hero {
     padding: 40px 20px 0;
   }
+  .hero--state-a {
+    min-height: 440px;
+    padding: 44px 20px;
+  }
+  .hero--state-c {
+    padding: 40px 20px 48px;
+  }
   .hero__grid {
     grid-template-columns: 1fr;
     gap: 32px;
@@ -2375,6 +2442,16 @@
   grid-template-columns: 1fr;
   gap: 28px;
   padding-bottom: 32px;
+}
+.app-frame--mobile .hero--state-a {
+  min-height: 440px;
+  padding: 44px 18px;
+}
+.app-frame--mobile .hero--state-c {
+  padding: 36px 18px 44px;
+}
+.app-frame--mobile .hero-c__inner h1 {
+  font-size: 34px;
 }
 .app-frame--mobile .hero__stats {
   grid-template-columns: repeat(3, 1fr);

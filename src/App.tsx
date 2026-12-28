@@ -13,7 +13,7 @@ export default function App() {
   const [selectedEpisode, setSelectedEpisode] = useState<Episode>(episodes[0])
   const [selectedEvent, setSelectedEvent] = useState<PastEvent>(pastEvents[0])
   const [eventBannerState, setEventBannerState] = useState<'A' | 'B'>('A')
-  const [designState, setDesignState] = useState<'A' | 'B'>('B')
+  const [designState, setDesignState] = useState<'A' | 'B' | 'C'>('B')
   const [defaultFormProfile, setDefaultFormProfile] = useState<UserProfileType | ''>('')
   const [viewportMode, setViewportMode] = useState<'fluid' | 'desktop' | 'mobile'>('fluid')
   const [lang, setLang] = useState<'FR' | 'EN'>('FR')
@@ -97,6 +97,12 @@ export default function App() {
           >
             État B
           </button>
+          <button
+            className={`studio-pill${designState === 'C' ? ' studio-pill--active' : ''}`}
+            onClick={() => setDesignState('C')}
+          >
+            État C
+          </button>
         </div>
 
         <div className="studio-bar__group">
@@ -139,7 +145,7 @@ export default function App() {
               : viewportMode === 'mobile'
                 ? ' app-frame--mobile'
                 : ''
-          }${designState === 'A' ? ' theme-legacy' : ''}`}
+          }`}
         >
           <Header
             route={route}

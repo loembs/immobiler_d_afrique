@@ -5,6 +5,7 @@ import {
   episodes,
   HERO_BANNER_URL,
   hostProfile,
+  MARK_HERO_BANNER_URL,
   PastEvent,
   pastEvents,
   PULLMAN_PHOTO_1,
@@ -22,7 +23,7 @@ export function HomePage({
   onJoinCommunity,
   onOpenPrivacy,
 }: {
-  designState?: 'A' | 'B'
+  designState?: 'A' | 'B' | 'C'
   onOpenEpisode: (ep: Episode) => void
   onOpenEvent: (ev: PastEvent) => void
   onNavigate: (r: RouteKey) => void
@@ -47,83 +48,169 @@ export function HomePage({
 
   return (
     <main id="accueil">
-      {/* 1. HERO ÉPURÉ : PROMESSE + SYMBOLE ONDES 7 BARRES + DERNIÈRE VIDÉO */}
-      <section className="hero" style={{ paddingBottom: 64 }}>
-        <div className="hero__bg-banner" aria-hidden="true">
-          <img src={HERO_BANNER_URL} alt="" />
-        </div>
-        <div className="hero__brand-bars" aria-hidden="true">
-          <BrandWaveMark size={440} />
-        </div>
+      {/* 1. HERO SELON L'ÉTAT A / B / C (MÊME CHARTE GRAPHIQUE) */}
+      {designState === 'C' ? (
+        <section className="hero hero--state-c">
+          <div className="hero__bg-banner" aria-hidden="true">
+            <img src={HERO_BANNER_URL} alt="" />
+          </div>
+          <div className="hero__brand-bars" aria-hidden="true">
+            <BrandWaveMark size={440} />
+          </div>
 
-        <div className="hero__grid" style={{ paddingBottom: 0 }}>
-          <div>
-            <Eyebrow light>
-              {designState === 'A'
-                ? 'Podcast & Plateforme Média'
-                : 'Donnons la Parole aux Experts de l’Immobilier'}
-            </Eyebrow>
+          <div className="hero-c__inner">
+            <Eyebrow light>Donnons la Parole aux Experts de l’Immobilier</Eyebrow>
             <h1 className="display-serif">
-              Comprendre.
-              <br />
-              <em>Financer.</em> Bâtir.
+              Décryptons ensemble <em>l’immobilier en Afrique</em>
             </h1>
-            <p className="hero__lede">
-              La voix de celles et ceux qui financent, construisent et investissent dans l’immobilier africain : hôteliers, banquiers, notaires, promoteurs et investisseurs.
-            </p>
-            <div className="hero__cta-row">
-              <Button variant="primary" icon="headphones" onClick={() => onOpenEpisode(latest)}>
-                Écouter le dernier épisode
-              </Button>
-              <Button variant="secondary-light" icon="arrow" onClick={onJoinCommunity}>
-                Rejoindre la communauté
-              </Button>
+
+            <div className="hero-video-panel hero-c__video">
+              <YouTubeCoverEmbed
+                youtubeId={latest.youtubeId}
+                coverImage={latest.image}
+                title={`${latest.number} | ${latest.guest} : ${latest.title}`}
+              />
+              <div className="hero-video-panel__meta">
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', justifyContent: 'space-between' }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+                    <span className="badge">{latest.number}</span>
+                    <span className="badge badge--outline-light">{latest.theme}</span>
+                    <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--gray-300)' }}>
+                      {latest.duration}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onOpenEpisode(latest)}
+                    style={{
+                      background: 'transparent',
+                      border: 0,
+                      color: 'var(--white)',
+                      fontSize: 12,
+                      fontWeight: 600,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 6,
+                      cursor: 'pointer',
+                      padding: '4px 0',
+                    }}
+                  >
+                    <span>Voir la fiche &amp; chapitres</span>
+                    <Icon name="arrow" />
+                  </button>
+                </div>
+                <strong style={{ fontFamily: 'var(--serif)', fontSize: 23, lineHeight: 1.15 }}>
+                  {latest.guest} : {latest.title}
+                </strong>
+              </div>
             </div>
+          </div>
+        </section>
+      ) : designState === 'A' ? (
+        <section className="hero hero--state-a">
+          <div className="hero__bg-banner" aria-hidden="true">
+            <img src={MARK_HERO_BANNER_URL} alt="Mark Saint-Julien — Immobilier d’Afrique" />
+          </div>
+          <div className="hero__brand-bars" aria-hidden="true">
+            <BrandWaveMark size={440} />
           </div>
 
-          {/* VIDÉO À DROITE EN COVER + EMBED YOUTUBE */}
-          <div className="hero-video-panel">
-            <YouTubeCoverEmbed
-              youtubeId={latest.youtubeId}
-              coverImage={latest.image}
-              title={`${latest.number} | ${latest.guest} : ${latest.title}`}
-            />
-            <div className="hero-video-panel__meta">
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
-                <span className="badge">{latest.number}</span>
-                <span className="badge badge--outline-light">{latest.theme}</span>
-                <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--gray-300)' }}>
-                  {latest.duration}
-                </span>
-              </div>
-              <strong style={{ fontFamily: 'var(--serif)', fontSize: 22, lineHeight: 1.15 }}>
-                {latest.guest} : {latest.title}
-              </strong>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
-                <button
-                  type="button"
-                  onClick={() => onOpenEpisode(latest)}
-                  style={{
-                    background: 'transparent',
-                    border: 0,
-                    color: 'var(--white)',
-                    fontSize: 12,
-                    fontWeight: 600,
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 6,
-                    cursor: 'pointer',
-                    padding: '6px 0',
-                  }}
-                >
-                  <span>Voir la fiche &amp; chapitres</span>
-                  <Icon name="arrow" />
-                </button>
+          <div className="hero__grid" style={{ paddingBottom: 0 }}>
+            <div>
+              <Eyebrow light>Donnons la Parole aux Experts de l’Immobilier</Eyebrow>
+              <h1 className="display-serif">
+                Comprendre.
+                <br />
+                <em>Financer.</em> Bâtir.
+              </h1>
+              <p className="hero__lede" style={{ color: 'var(--white)' }}>
+                La voix de celles et ceux qui financent, construisent et investissent dans l’immobilier africain : hôteliers, banquiers, notaires, promoteurs et investisseurs.
+              </p>
+              <div className="hero__cta-row">
+                <Button variant="primary" icon="headphones" onClick={() => onOpenEpisode(latest)}>
+                  Écouter le dernier épisode
+                </Button>
+                <Button variant="secondary-light" icon="arrow" onClick={onJoinCommunity}>
+                  Rejoindre la communauté
+                </Button>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : (
+        <section className="hero" style={{ paddingBottom: 64 }}>
+          <div className="hero__bg-banner" aria-hidden="true">
+            <img src={HERO_BANNER_URL} alt="" />
+          </div>
+          <div className="hero__brand-bars" aria-hidden="true">
+            <BrandWaveMark size={440} />
+          </div>
+
+          <div className="hero__grid" style={{ paddingBottom: 0 }}>
+            <div>
+              <Eyebrow light>Donnons la Parole aux Experts de l’Immobilier</Eyebrow>
+              <h1 className="display-serif">
+                Comprendre.
+                <br />
+                <em>Financer.</em> Bâtir.
+              </h1>
+              <p className="hero__lede">
+                La voix de celles et ceux qui financent, construisent et investissent dans l’immobilier africain : hôteliers, banquiers, notaires, promoteurs et investisseurs.
+              </p>
+              <div className="hero__cta-row">
+                <Button variant="primary" icon="headphones" onClick={() => onOpenEpisode(latest)}>
+                  Écouter le dernier épisode
+                </Button>
+                <Button variant="secondary-light" icon="arrow" onClick={onJoinCommunity}>
+                  Rejoindre la communauté
+                </Button>
+              </div>
+            </div>
+
+            {/* VIDÉO À DROITE EN COVER + EMBED YOUTUBE */}
+            <div className="hero-video-panel">
+              <YouTubeCoverEmbed
+                youtubeId={latest.youtubeId}
+                coverImage={latest.image}
+                title={`${latest.number} | ${latest.guest} : ${latest.title}`}
+              />
+              <div className="hero-video-panel__meta">
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+                  <span className="badge">{latest.number}</span>
+                  <span className="badge badge--outline-light">{latest.theme}</span>
+                  <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--gray-300)' }}>
+                    {latest.duration}
+                  </span>
+                </div>
+                <strong style={{ fontFamily: 'var(--serif)', fontSize: 22, lineHeight: 1.15 }}>
+                  {latest.guest} : {latest.title}
+                </strong>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
+                  <button
+                    type="button"
+                    onClick={() => onOpenEpisode(latest)}
+                    style={{
+                      background: 'transparent',
+                      border: 0,
+                      color: 'var(--white)',
+                      fontSize: 12,
+                      fontWeight: 600,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 6,
+                      cursor: 'pointer',
+                      padding: '6px 0',
+                    }}
+                  >
+                    <span>Voir la fiche &amp; chapitres</span>
+                    <Icon name="arrow" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 2. UN SEUL ENDROIT CLAIR POUR TOUS LES ÉPISODES */}
       <section className="section section--paper" id="tous-les-episodes">
