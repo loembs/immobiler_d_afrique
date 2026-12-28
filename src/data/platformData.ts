@@ -115,7 +115,7 @@ export const hostProfile = {
     'À la tête du podcast bimensuel et de la chaîne YouTube Immobilier d’Afrique, il donne la parole aux entrepreneurs, investisseurs, hôteliers, promoteurs, notaires et banquiers qui transforment concrètement l’immobilier sur le continent.',
   channelUrl: YOUTUBE_CHANNEL_URL,
   photoImage:
-    'https://res.cloudinary.com/dprbhsvxl/image/upload/v1795656802/mark_xgkloq.jpg',
+    'https://res.cloudinary.com/dprbhsvxl/image/upload/v1798472967/IMG_6531_r4jtxf.jpg',
 }
 
 export const episodes: Episode[] = [
