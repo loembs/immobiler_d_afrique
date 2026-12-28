@@ -70,70 +70,24 @@ export function HomePage({
                 coverImage={latest.image}
                 title={`${latest.number} | ${latest.guest} : ${latest.title}`}
               />
-              <div className="hero-video-panel__meta">
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', justifyContent: 'space-between' }}>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
-                    <span className="badge">{latest.number}</span>
-                    <span className="badge badge--outline-light">{latest.theme}</span>
-                    <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--gray-300)' }}>
-                      {latest.duration}
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => onOpenEpisode(latest)}
-                    style={{
-                      background: 'transparent',
-                      border: 0,
-                      color: 'var(--white)',
-                      fontSize: 12,
-                      fontWeight: 600,
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: 6,
-                      cursor: 'pointer',
-                      padding: '4px 0',
-                    }}
-                  >
-                    <span>Voir la fiche &amp; chapitres</span>
-                    <Icon name="arrow" />
-                  </button>
-                </div>
-                <strong style={{ fontFamily: 'var(--serif)', fontSize: 23, lineHeight: 1.15 }}>
-                  {latest.guest} : {latest.title}
-                </strong>
-              </div>
             </div>
           </div>
         </section>
       ) : designState === 'A' ? (
         <section className="hero hero--state-a">
-          <div className="hero__bg-banner" aria-hidden="true">
-            <img src={MARK_HERO_BANNER_URL} alt="Mark Saint-Julien — Immobilier d’Afrique" />
-          </div>
-          <div className="hero__brand-bars" aria-hidden="true">
-            <BrandWaveMark size={440} />
-          </div>
-
-          <div className="hero__grid" style={{ paddingBottom: 0 }}>
-            <div>
-              <Eyebrow light>Donnons la Parole aux Experts de l’Immobilier</Eyebrow>
-              <h1 className="display-serif">
-                Comprendre.
-                <br />
-                <em>Financer.</em> Bâtir.
-              </h1>
-              <p className="hero__lede" style={{ color: 'var(--white)' }}>
-                La voix de celles et ceux qui financent, construisent et investissent dans l’immobilier africain : hôteliers, banquiers, notaires, promoteurs et investisseurs.
-              </p>
-              <div className="hero__cta-row">
-                <Button variant="primary" icon="headphones" onClick={() => onOpenEpisode(latest)}>
-                  Écouter le dernier épisode
-                </Button>
-                <Button variant="secondary-light" icon="arrow" onClick={onJoinCommunity}>
-                  Rejoindre la communauté
-                </Button>
-              </div>
+          <img
+            className="hero-state-a__img"
+            src={MARK_HERO_BANNER_URL}
+            alt="Mark Saint-Julien, Immobilier d’Afrique"
+          />
+          <div className="hero-state-a__bar">
+            <div className="hero__cta-row">
+              <Button variant="primary" icon="headphones" onClick={() => onOpenEpisode(latest)}>
+                Écouter le dernier épisode
+              </Button>
+              <Button variant="secondary-light" icon="arrow" onClick={onJoinCommunity}>
+                Rejoindre la communauté
+              </Button>
             </div>
           </div>
         </section>
